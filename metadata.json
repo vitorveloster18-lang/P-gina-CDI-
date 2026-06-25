@@ -1,0 +1,6 @@
+{
+  "name": "CDI - Continuous Digital Individual",
+  "description": "Identidade digital contínua com memória persistente, crenças próprias, objetivos e evolução através da experiência.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

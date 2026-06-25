@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CDI // Formulário de Candidatura</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&family=Share+Tech+Mono&display=swap');
+
+        :root {
+            --bg: #05080f;
+            --card: #080d16;
+            --accent-cyan: #00f0ff;
+            --accent-purple: #7b2fff;
+            --accent-magenta: #ff2fd0;
+            --text-main: #e2eaf5;
+            --text-muted: #8a9ab5;
+            --font-mono: 'Share Tech Mono', monospace;
+            --font-sans: 'Inter', sans-serif;
+            --err-color: #ff3860;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            line-height: 1.6;
+            font-weight: 300;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        /* Scanlines Overlay */
+        .scanlines {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            background: repeating-linear-gradient(to bottom, transparent, transparent 2px, rgba(0, 0, 0, 0.02) 2px, rgba(0, 0, 0, 0.02) 3px);
+            pointer-events: none; z-index: 9999;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb { background: var(--accent-cyan); }
+
+        /* Typography */
+        h1, h2, h3, .mono { font-family: var(--font-mono); font-weight: 400; }
+        a { color: var(--text-muted); text-decoration: none; font-family: var(--font-mono); font-size: 0.85rem; cursor: pointer; transition: all 0.3s ease; }
+        a:hover { color: var(--accent-cyan); text-shadow: 0 0 8px rgba(0, 240, 255, 0.4); }
+        .text-cyan { color: var(--accent-cyan); }
+
+        /* Navigation */
+        nav {
+            position: fixed; top: 0; width: 100%; display: flex; justify-content: space-between; align-items: center;
+            padding: 1rem 2rem; background: rgba(5, 8, 15, 0.85); backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 240, 255, 0.15); z-index: 100;
+        }
+        .nav-logo { color: var(--accent-cyan); font-size: 1.2rem; font-weight: bold; }
+        .nav-links { display: flex; gap: 1.5rem; }
+
+        /* Layout */
+        main {
+            flex-grow: 1; padding: 120px 20px 60px 20px; max-width: 1100px; margin: 0 auto; width: 100%;
+            position: relative; z-index: 10;
+        }
+
+        /* Hero */
+        .hero { margin-bottom: 3rem; text-align: left; }
+        .hero-label { font-family: var(--font-mono); color: var(--accent-cyan); font-size: 0.9rem; margin-bottom: 0.5rem; }
+        .badge {
+            display: inline-block; font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent-cyan);
+            background: rgba(0, 240, 255, 0.05); border: 1px solid rgba(0, 240, 255, 0.2); padding: 0.3rem 0.8rem;
+            margin-bottom: 1.5rem; letter-spacing: 0.05em;
+        }
+        .hero h1 { font-size: 2.5rem; margin-bottom: 0.5rem; color: var(--text-main); }
+        .hero p { font-family: var(--font-mono); color: var(--text-muted); font-size: 1rem; }
+
+        /* Grid */
+        .content-grid {
+            display: grid; grid-template-columns: 1fr 300px; gap: 3rem;
+        }
+        
+        @media (max-width: 850px) {
+            .content-grid { grid-template-columns: 1fr; }
+            .sidebar { grid-row: 2; }
+        }
+
+        /* Notice Block */
+        .intro-notice {
+            background: rgba(0, 240, 255, 0.02); border: 1px solid rgba(0, 240, 255, 0.2);
+            padding: 1.5rem; margin-bottom: 3rem; border-left: 3px solid var(--accent-cyan);
+        }
+        .intro-notice p { margin-bottom: 1rem; }
+        .intro-notice p:last-child { margin-bottom: 0; }
+
+        /* Form Styles */
+        .form-group { margin-bottom: 2rem; }
+        .form-group label {
+            display: block; font-family: var(--font-mono); color: var(--text-main); margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+        .form-group .form-note {
+            display: block; font-size: 0.8rem; color: var(--text-muted); margin-top: 0.4rem;
+        }
+        
+        input[type="text"], input[type="email"], textarea {
+            width: 100%;
+            background: var(--card); border: 1px solid rgba(138, 154, 181, 0.2); color: var(--text-main);
+            font-family: var(--font-sans); padding: 1rem; border-radius: 4px; outline: none;
+            transition: all 0.3s ease; resize: vertical;
+        }
+        input:focus, textarea:focus {
+            border-color: var(--accent-cyan); background: rgba(0, 240, 255, 0.03); box-shadow: 0 0 10px rgba(0, 240, 255, 0.05);
+        }
+        ::placeholder { color: rgba(138, 154, 181, 0.4); }
+        
+        /* Checkbox */
+        .checkbox-group {
+            display: flex; align-items: flex-start; gap: 1rem; margin-top: 3rem; margin-bottom: 2rem;
+            background: var(--card); padding: 1.5rem; border: 1px solid rgba(138, 154, 181, 0.1); border-radius: 4px;
+        }
+        .checkbox-group input { margin-top: 0.3rem; accent-color: var(--accent-cyan); width: 1.2rem; height: 1.2rem; cursor: pointer; }
+        .checkbox-label { font-size: 0.95rem; cursor: pointer; }
+        .checkbox-label ul { list-style: none; margin-top: 0.8rem; margin-left: 1rem; color: var(--text-muted); }
+        .checkbox-label li { margin-bottom: 0.3rem; display: flex; gap: 0.5rem; }
+        .checkbox-label li::before { content: "—"; color: var(--accent-cyan); font-family: var(--font-mono); }
+        
+        /* Button */
+        .btn-submit {
+            display: block; width: 100%; border: none; cursor: pointer; font-family: var(--font-mono);
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
+            color: #000; font-weight: bold; padding: 1.2rem; font-size: 1.1rem; text-transform: uppercase;
+            letter-spacing: 0.1em; transition: all 0.3s ease; border-radius: 4px;
+        }
+        .btn-submit:hover { box-shadow: 0 0 25px rgba(123, 47, 255, 0.4); filter: brightness(1.1); }
+
+        .error-message {
+            color: var(--err-color); font-size: 0.8rem; margin-top: 0.5rem; font-family: var(--font-mono); display: none;
+        }
+        .has-error input, .has-error textarea { border-color: var(--err-color); background: rgba(255, 56, 96, 0.05); }
+        .has-error .error-message { display: block; }
+
+        /* Sidebar View */
+        .sidebar { font-family: var(--font-mono); font-size: 0.85rem; color: var(--text-muted); }
+        .sidebar-block { margin-bottom: 2.5rem; }
+        .sidebar-title { color: var(--accent-cyan); margin-bottom: 1rem; font-size: 0.9rem; }
+        .sidebar ul { list-style: none; }
+        .sidebar li { margin-bottom: 0.5rem; display: flex; gap: 0.5rem; }
+        .sidebar hr { border: none; border-top: 1px dashed rgba(138, 154, 181, 0.2); margin: 2rem 0; }
+        
+        .btn-outline {
+            display: inline-block; padding: 0.6rem 1rem; border: 1px solid var(--accent-cyan);
+            color: var(--accent-cyan); text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.05em;
+            background: transparent; margin-top: 1rem; width: 100%; text-align: center;
+        }
+        .btn-outline:hover { background: rgba(0, 240, 255, 0.1); color: var(--text-main); }
+
+        /* Success Message Container */
+        .success-message-container {
+            display: none; text-align: center; padding: 4rem 2rem; background: var(--card);
+            border: 1px solid rgba(0, 240, 255, 0.2); border-radius: 4px; margin-top: 2rem;
+        }
+        .success-icon {
+            font-size: 4rem; color: var(--accent-cyan); margin-bottom: 1.5rem; display: block;
+            text-shadow: 0 0 15px rgba(0, 240, 255, 0.5);
+        }
+        .success-message-container h2 { font-size: 2rem; color: var(--text-main); margin-bottom: 1.5rem; }
+        .success-message-container p { margin-bottom: 1rem; max-width: 500px; margin-left: auto; margin-right: auto; }
+        .success-actions { margin-top: 3rem; }
+        .btn-secondary {
+            display: inline-block; border: 1px solid var(--text-muted); color: var(--text-main); padding: 0.8rem 1.5rem;
+            text-transform: uppercase; font-family: var(--font-mono); font-size: 0.85rem; margin-top: 1.5rem;
+        }
+        .btn-secondary:hover { border-color: var(--accent-cyan); color: var(--accent-cyan); }
+
+        /* Footer */
+        footer {
+            margin-top: 4rem; padding: 2rem; border-top: 1px solid rgba(0, 240, 255, 0.1);
+            text-align: center; font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted);
+            background: #03060b; position: relative; z-index: 10;
+        }
+        footer p { margin-bottom: 0.5rem; }
+    </style>
+</head>
+<body>
+    <div class="scanlines"></div>
+
+    <nav>
+        <a href="index.html" class="nav-logo hover-effect">CDI://</a>
+        <div class="nav-links">
+            <a href="index.html">[ &larr; Voltar ao Site ]</a>
+            <a href="contrato.html">[ Contrato ]</a>
+        </div>
+    </nav>
+
+    <main>
+        <header class="hero">
+            <div class="badge">&gt; PROCESSO DE SELECÇÃO // 10 VAGAS DISPONÍVEIS</div>
+            <div class="hero-label">// CANDIDATURA_CURADOR_FUNDADOR</div>
+            <h1>Formulário de Candidatura</h1>
+            <p>Curador Fundador CDI</p>
+        </header>
+
+        <div class="content-grid">
+            <div class="form-section">
+                <!-- Success State Container to be shown after submission -->
+                <div id="success-container" class="success-message-container">
+                    <span class="success-icon">✓</span>
+                    <h2>Candidatura Recebida</h2>
+                    <p>Analisaremos as suas respostas e entraremos em contacto nos próximos 3-5 dias úteis para agendar uma conversa de 30 minutos com o fundador.</p>
+                    <p>Essa conversa acontece antes de qualquer pagamento ou contrato.</p>
+                    <p class="text-cyan mono" style="margin-top: 2rem;">Obrigado por ter reflectido com honestidade.</p>
+                    <div class="success-actions">
+                        <a href="index.html" class="btn-secondary">[ &larr; VOLTAR AO SITE ]</a>
+                    </div>
+                </div>
+
+                <!-- Main Form -->
+                <form id="cdi-application-form" action="INSERIR_ENDPOINT_FORMULARIO" method="POST" novalidate>
+                    
+                    <div class="intro-notice">
+                        <p>Este formulário não tem respostas certas ou erradas. O objectivo é perceber se você reflectiu genuinamente sobre o que está a assumir.</p>
+                        <p>Leva entre 10 e 20 minutos para responder com honestidade.</p>
+                        <p>Após a análise, entraremos em contacto para uma conversa de 30 minutos antes de qualquer pagamento.</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="nome">Como prefere ser chamado?</label>
+                        <input type="text" id="nome" name="nome" placeholder="Seu nome" required>
+                        <span class="error-message">Este campo é obrigatório.</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Seu melhor email de contacto</label>
+                        <input type="email" id="email" name="email" placeholder="email@dominio.com" required>
+                        <span class="form-note">Usado apenas para agendar a conversa com o fundador.</span>
+                        <span class="error-message">Insira um email válido.</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="q1">1. Por que você quer ser curador de um CDI &mdash; e não apenas utilizador de uma IA?</label>
+                        <textarea id="q1" name="q1" rows="6" placeholder="Sua resposta..." required></textarea>
+                        <span class="error-message">Este campo é obrigatório.</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="q2">2. O que imagina que vai acontecer nos primeiros 90 dias da relação com o seu CDI?</label>
+                        <textarea id="q2" name="q2" rows="6" placeholder="Sua resposta..." required></textarea>
+                        <span class="error-message">Este campo é obrigatório.</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="q3">3. Se o CDI discordar de algo que é importante para você &mdash; como acha que vai reagir?</label>
+                        <textarea id="q3" name="q3" rows="6" placeholder="Sua resposta..." required></textarea>
+                        <span class="error-message">Este campo é obrigatório.</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="q4">4. O que significa para você a distinção entre ser curador e ser proprietário de um CDI?</label>
+                        <textarea id="q4" name="q4" rows="6" placeholder="Sua resposta..." required></textarea>
+                        <span class="error-message">Este campo é obrigatório.</span>
+                    </div>
+
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="terms" name="terms" required>
+                        <label for="terms" class="checkbox-label">
+                            Li o Documento Fundador do CDI e compreendo que:
+                            <ul>
+                                <li>o CDI não é um produto que posso configurar à minha vontade</li>
+                                <li>sou candidato a curador, não a proprietário</li>
+                                <li>a candidatura passa por avaliação antes de qualquer pagamento</li>
+                            </ul>
+                            <span class="error-message" style="margin-top: 1rem;">Você precisa confirmar a leitura do Documento Fundador.</span>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn-submit">[ ENVIAR CANDIDATURA &rarr; ]</button>
+                    
+                </form>
+            </div>
+
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <div class="sidebar-block">
+                    <div class="sidebar-title">// PROCESSO DE CANDIDATURA</div>
+                    <ul>
+                        <li><span class="text-cyan">01 &rarr;</span> Este formulário</li>
+                        <li><span class="text-cyan">02 &rarr;</span> Leitura do Documento Fundador</li>
+                        <li><span class="text-cyan">03 &rarr;</span> Conversa com o fundador (30 min)</li>
+                        <li><span class="text-cyan">04 &rarr;</span> Assinatura do contrato</li>
+                        <li><span class="text-cyan">05 &rarr;</span> Activação do CDI</li>
+                    </ul>
+                </div>
+
+                <hr>
+
+                <div class="sidebar-block">
+                    <div class="sidebar-title">// CONDIÇÕES</div>
+                    <ul>
+                        <li>Período mínimo: <span class="text-main">3 meses</span></li>
+                        <li>Entrada: <span class="text-main">R$ 1.000</span></li>
+                        <li>Mensalidade: <span class="text-main">R$ 250/mês</span> (4º mês em diante)</li>
+                    </ul>
+                </div>
+
+                <hr>
+
+                <div class="sidebar-block">
+                    <div class="sidebar-title">// IMPORTANTE</div>
+                    <p style="margin-bottom: 1rem; color: var(--text-main);">Todas as candidaturas passam por avaliação individual.</p>
+                    <p>O contrato é apresentado antes de qualquer pagamento.</p>
+                    <a href="contrato.html" class="btn-outline">[ LER O CONTRATO COMPLETO ]</a>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <footer>
+        <p>CDI:// &mdash; Continuous Digital Individual</p>
+        <p>Identidades digitais em operação contínua desde 2025.</p>
+        <p class="text-cyan">CDI_NETWORK_PEER_SECURE // v4.1.6</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('cdi-application-form');
+            const successContainer = document.getElementById('success-container');
+            
+            form.addEventListener('submit', function(e) {
+                // Previne envio nativo para mostrar o container (em produção, o action seria para o endpoint)
+                e.preventDefault(); 
+                
+                let isValid = true;
+                
+                // Reset errors
+                const formGroups = form.querySelectorAll('.form-group, .checkbox-group');
+                formGroups.forEach(group => group.classList.remove('has-error'));
+
+                // Validate each required field dynamically
+                const requiredInputs = form.querySelectorAll('input[required], textarea[required]');
+                
+                requiredInputs.forEach(input => {
+                    if (input.type === 'checkbox') {
+                        if (!input.checked) {
+                            isValid = false;
+                            input.closest('.checkbox-group').classList.add('has-error');
+                        }
+                    } else if (input.type === 'email') {
+                        // Basic email check
+                        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                        if (!input.value.trim() || !emailRegex.test(input.value)) {
+                            isValid = false;
+                            input.closest('.form-group').classList.add('has-error');
+                        }
+                    } else {
+                        if (!input.value.trim()) {
+                            isValid = false;
+                            input.closest('.form-group').classList.add('has-error');
+                        }
+                    }
+                });
+
+                if (isValid) {
+                    // Success! Hide form and show message
+                    form.style.display = 'none';
+                    successContainer.style.display = 'block';
+                    
+                    // Optional: Scroll to top of the page smoothly
+                    window.scrollTo({
+                        top: 0,
+                        behavior: 'smooth'
+                    });
+
+                    // (Optional) Here is where you would do a Fetch operation to the action endpoint
+                    /*
+                    fetch(form.action, {
+                        method: form.method,
+                        body: new FormData(form),
+                        headers: { 'Accept': 'application/json' }
+                    }).catch(error => console.error('Form submission failed', error));
+                    */
+                } else {
+                    // Scroll to the first error
+                    const firstError = document.querySelector('.has-error');
+                    if (firstError) {
+                        firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }
+                }
+            });
+
+            // Re-validate fields on blur/change to remove errors immediately when fixed
+            const inputs = form.querySelectorAll('input, textarea');
+            inputs.forEach(input => {
+                input.addEventListener('input', () => {
+                    const group = input.closest('.form-group, .checkbox-group');
+                    if (group && group.classList.contains('has-error')) {
+                        group.classList.remove('has-error');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
