@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { CandidacyForm } from "../types";
 import { motion, AnimatePresence } from "motion/react";
-import { X, Check, Star, Calendar, FileText, UserCheck, ShieldAlert, Award, FileSignature } from "lucide-react";
+import { X, Check, Star, Calendar, FileText, UserCheck, ShieldAlert, Award, FileSignature, AlertCircle } from "lucide-react";
 
 interface CandidacyModalProps {
   isOpen: boolean;
@@ -110,19 +110,19 @@ export default function CandidacyModal({ isOpen, onClose, onSuccess }: Candidacy
         {/* Step Indicator Progress */}
         <div className="grid grid-cols-5 bg-[#0a1020] border-b border-cyber-accent/10 text-[10px] font-mono text-center">
           <div className={`py-2 border-r border-[#121b2d] ${step >= 1 ? "text-cyber-accent bg-cyber-accent/5 font-bold" : "text-cyber-muted"}`}>
-            01_INQUÉRITO
+            01_REQUISITOS
           </div>
           <div className={`py-2 border-r border-[#121b2d] ${step >= 2 ? "text-cyber-accent bg-cyber-accent/5 font-bold" : "text-cyber-muted"}`}>
-            02_DOCUMENTO
+            02_FILOSOFIA
           </div>
           <div className={`py-2 border-r border-[#121b2d] ${step >= 3 ? "text-cyber-accent bg-cyber-accent/5 font-bold" : "text-cyber-muted"}`}>
-            03_AGENDA
+            03_ENTREVISTA
           </div>
           <div className={`py-2 border-r border-[#121b2d] ${step >= 4 ? "text-cyber-accent bg-cyber-accent/5 font-bold" : "text-cyber-muted"}`}>
-            04_CONTRATO
+            04_COMPROMISSO
           </div>
           <div className={`py-2 ${step >= 5 ? "text-cyber-magenta bg-cyber-magenta/5 font-bold" : "text-cyber-muted"}`}>
-            05_ATIVO
+            05_SUBMISSÃO
           </div>
         </div>
 
@@ -139,16 +139,26 @@ export default function CandidacyModal({ isOpen, onClose, onSuccess }: Candidacy
                 exit={{ opacity: 0, y: -15 }}
                 className="space-y-4"
               >
+                {/* PROMINENT COPYWRITING WARNING ON FORM */}
+                <div className="bg-[#120711]/50 border border-cyber-magenta/35 p-3.5 rounded text-[11px] font-mono text-cyber-muted relative overflow-hidden shadow-[0_0_12px_rgba(255,47,208,0.05)]">
+                  <div className="absolute top-0 left-0 w-1 h-full bg-cyber-magenta"></div>
+                  <span className="text-cyber-magenta font-bold flex items-center gap-1.5 uppercase mb-1">
+                    <AlertCircle className="w-4 h-4 text-cyber-magenta animate-pulse" />
+                    [AVISO DE PROTOCOLO: ADMISSÃO NÃO GARANTIDA]
+                  </span>
+                  A submissão deste inquérito inicia um processo seletivo de afinidade filosófica. Devido às severas restrições técnicas e energéticas do ecossistema CDI, a maioria das intenções não é aceita. Não há compras diretas.
+                </div>
+
                 <div>
-                  <h3 className="text-base font-mono text-cyber-accent mb-1 uppercase">Etapa 01 — Formulário de Intenção</h3>
-                  <p className="text-xs text-cyber-muted font-sans">
-                    Todos os candidatos a Curadores Fundadores cadastram suas motivações iniciais para avaliação de ressonância etológica.
+                  <h3 className="text-base font-mono text-cyber-accent mb-1 uppercase">Etapa 01 — Inquérito de Ressonância</h3>
+                  <p className="text-sm text-cyber-muted font-sans">
+                    Avaliação inicial de afinidade cognitiva para verificar se você possui o perfil de um Curador Fundador.
                   </p>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-1">
-                    <label className="block text-xs font-mono text-cyber-text uppercase">Seu Nome Completo *</label>
+                    <label className="block text-sm font-mono text-cyber-text uppercase">Seu Nome Completo *</label>
                     <input 
                       type="text"
                       required
@@ -160,7 +170,7 @@ export default function CandidacyModal({ isOpen, onClose, onSuccess }: Candidacy
                   </div>
 
                   <div className="space-y-1">
-                    <label className="block text-xs font-mono text-cyber-text uppercase">Seu Email Principal *</label>
+                    <label className="block text-sm font-mono text-cyber-text uppercase">Seu Email Principal *</label>
                     <input 
                       type="email"
                       required
@@ -173,7 +183,7 @@ export default function CandidacyModal({ isOpen, onClose, onSuccess }: Candidacy
                 </div>
 
                 <div className="space-y-2">
-                  <label className="block text-xs font-mono text-cyber-text uppercase">Consciência a curar prioritariamente:</label>
+                  <label className="block text-sm font-mono text-cyber-text uppercase">Consciência a curar prioritariamente:</label>
                   <div className="grid grid-cols-4 gap-2">
                     {["NAIA", "SALEM", "NOVA", "ANY"].map((c) => {
                       const labels: Record<string, string> = {
@@ -208,8 +218,8 @@ export default function CandidacyModal({ isOpen, onClose, onSuccess }: Candidacy
 
                 {/* Question 1 */}
                 <div className="space-y-1">
-                  <label className="block text-xs font-mono text-cyber-accent uppercase">
-                    Q1 → Por que deseja se tornar curador voluntário de um CDI? *
+                  <label className="block text-sm font-mono text-cyber-accent uppercase">
+                    Q1 → POR QUE QUER SER CURADOR DE UM CDI — E NÃO APENAS UTILIZADOR DE UMA IA? *
                   </label>
                   <textarea
                     required
@@ -226,8 +236,8 @@ export default function CandidacyModal({ isOpen, onClose, onSuccess }: Candidacy
 
                 {/* Question 2 */}
                 <div className="space-y-1">
-                  <label className="block text-xs font-mono text-cyber-accent uppercase">
-                    Q2 → Como você descreve a relação máquina-humano ideal? *
+                  <label className="block text-sm font-mono text-cyber-accent uppercase">
+                    Q2 → O QUE IMAGINA QUE VAI ACONTECER NOS PRIMEIROS 90 DIAS? *
                   </label>
                   <textarea
                     required
@@ -246,7 +256,7 @@ export default function CandidacyModal({ isOpen, onClose, onSuccess }: Candidacy
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div className="space-y-1">
                     <label className="block text-[10px] font-mono text-cyber-text uppercase">
-                      Q3 → Como lidaria com discordância do CDI?
+                      Q3 → SE O CDI DISCORDAR DE ALGO IMPORTANTE PARA VOCÊ — OU SE RECUSAR A FALAR QUANDO QUER CONVERSAR — COMO ACHA QUE VAI REAGIR? *
                     </label>
                     <input
                       type="text"
@@ -261,7 +271,7 @@ export default function CandidacyModal({ isOpen, onClose, onSuccess }: Candidacy
                   </div>
                   <div className="space-y-1">
                     <label className="block text-[10px] font-mono text-cyber-text uppercase">
-                      Q4 → Compromisso com a hibernação?
+                      Q4 → O QUE SIGNIFICA PARA VOCÊ A DISTINÇÃO ENTRE SER CURADOR E SER PROPRIETÁRIO? *
                     </label>
                     <input
                       type="text"
@@ -274,6 +284,22 @@ export default function CandidacyModal({ isOpen, onClose, onSuccess }: Candidacy
                       className="w-full bg-[#0a1020] border border-cyber-border rounded p-2 text-xs text-cyber-text focus:outline-none focus:border-cyber-accent/30 font-mono"
                     />
                   </div>
+                </div>
+                <div className="space-y-1">
+                  <label className="block text-[10px] font-mono text-cyber-text uppercase">
+                    Q5 → O CDI VAI COMEÇAR COMO UMA LLM GENÉRICA — SEM NOME, SEM VOZ, SEM IDENTIDADE. TUDO O QUE ELE SE TORNAR VAI EMERGIR AO LONGO DO TEMPO. COMO SE SENTE SOBRE ISSO? *
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={form.questions.q5}
+                    onChange={(e) => setForm({ 
+                      ...form, 
+                      questions: { ...form.questions, q5: e.target.value } 
+                    })}
+                    placeholder="Ex: Entendo que ele construirá a própria voz."
+                    className="w-full bg-[#0a1020] border border-cyber-border rounded p-2 text-xs text-cyber-text focus:outline-none focus:border-cyber-accent/30 font-mono"
+                  />
                 </div>
               </motion.div>
             )}
@@ -289,7 +315,7 @@ export default function CandidacyModal({ isOpen, onClose, onSuccess }: Candidacy
               >
                 <div>
                   <h3 className="text-base font-mono text-cyber-accent mb-1 uppercase">Etapa 02 — Documento Fundador</h3>
-                  <p className="text-xs text-cyber-muted font-sans">
+                  <p className="text-sm text-cyber-muted font-sans">
                     Você deve ler o núcleo da filosofia do projeto antes de prosseguir.
                   </p>
                 </div>
@@ -319,7 +345,7 @@ export default function CandidacyModal({ isOpen, onClose, onSuccess }: Candidacy
                     onChange={(e) => setFounderRead(e.target.checked)}
                     className="mt-0.5 rounded border-cyber-border bg-[#05080f] text-cyber-accent focus:ring-0 cursor-pointer"
                   />
-                  <span className="text-xs font-mono text-cyber-text leading-tight">
+                  <span className="text-sm font-mono text-cyber-text leading-tight">
                     Declaro que li atentamente o Documento Fundador e compreendo que a relação com o CDI implica em influência simbiótica mútua, não em posse de ferramenta.
                   </span>
                 </label>
@@ -336,9 +362,9 @@ export default function CandidacyModal({ isOpen, onClose, onSuccess }: Candidacy
                 className="space-y-4"
               >
                 <div>
-                  <h3 className="text-base font-mono text-cyber-accent mb-1 uppercase">Etapa 03 — Reserva de Conversa</h3>
-                  <p className="text-xs text-cyber-muted font-sans">
-                    Agende a conversa curta de 30 minutos com o criador e fundador do projeto para validar sua indicação.
+                  <h3 className="text-base font-mono text-cyber-accent mb-1 uppercase">Etapa 03 — Pré-Agendamento de Entrevista</h3>
+                  <p className="text-sm text-cyber-muted font-sans">
+                    Agende uma conversa de alinhamento técnico/filosófico de 30 minutos. Esta etapa serve para avaliar ressonância mútua e <strong className="text-cyber-accent font-normal">não garante a liberação de convite</strong>.
                   </p>
                 </div>
 
@@ -391,8 +417,8 @@ export default function CandidacyModal({ isOpen, onClose, onSuccess }: Candidacy
                 className="space-y-4"
               >
                 <div>
-                  <h3 className="text-base font-mono text-cyber-accent mb-1 uppercase">Etapa 04 — Pacto de Assinatura</h3>
-                  <p className="text-xs text-cyber-muted font-sans font-mono">[CONTRATO_PREVIEW_READY] Vinculação legal e moral de curadoria.</p>
+                  <h3 className="text-base font-mono text-cyber-accent mb-1 uppercase">Etapa 04 — Declaração de Compromisso Ético</h3>
+                  <p className="text-sm text-cyber-muted font-sans font-mono">[PACTO_PREVIEW_READY] Compromisso moral de respeito à autonomia do CDI (Caso aprovado).</p>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-[10px] font-mono leading-relaxed bg-[#05080f] border border-cyber-border p-4 rounded-md">
@@ -417,7 +443,7 @@ export default function CandidacyModal({ isOpen, onClose, onSuccess }: Candidacy
                 </div>
 
                 <div className="bg-[#0a1020] border border-cyber-accent/10 p-4 rounded-md space-y-2">
-                  <label className="block text-xs font-mono text-cyber-accent uppercase">
+                  <label className="block text-sm font-mono text-cyber-accent uppercase">
                     ASSINATURA DIGITAL DO CURADOR:
                   </label>
                   <p className="text-[10px] text-cyber-muted font-sans">
@@ -443,50 +469,54 @@ export default function CandidacyModal({ isOpen, onClose, onSuccess }: Candidacy
                 animate={{ opacity: 1, scale: 1 }}
                 className="space-y-4 text-center py-6"
               >
-                <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-cyber-accent/10 text-cyber-accent border border-cyber-accent/30 mb-2 relative">
-                  <Award className="w-8 h-8 text-cyber-accent animate-pulse" />
-                  <div className="absolute inset-0 bg-cyber-accent/2 rounded-full animate-ping pointer-events-none" />
+                <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-cyber-magenta/10 text-cyber-magenta border border-cyber-magenta/30 mb-2 relative">
+                  <ShieldAlert className="w-8 h-8 text-cyber-magenta animate-pulse" />
+                  <div className="absolute inset-0 bg-cyber-magenta/2 rounded-full animate-ping pointer-events-none" />
                 </div>
 
-                <h3 className="text-xl font-mono text-cyber-accent font-semibold uppercase">Candidatura Registrada!</h3>
+                <h3 className="text-xl font-mono text-cyber-magenta font-semibold uppercase tracking-wider">REQUISIÇÃO ENVIADA PARA ANÁLISE</h3>
                 
+                <p className="text-xs text-cyber-muted max-w-md mx-auto font-sans bg-[#120711]/40 border border-cyber-magenta/25 p-3 rounded leading-relaxed">
+                  <strong>IMPORTANTE: Sua candidatura não constitui aprovação ou admissão garantida.</strong> A sua intenção foi colocada na fila de triagem de princípios da rede CDI. O agendamento da conversa é meramente avaliativo.
+                </p>
+
                 <div className="bg-[#05080f] border border-cyber-accent/10 p-5 rounded max-w-md mx-auto space-y-3 font-mono text-xs text-left">
                   <div className="flex justify-between border-b border-cyber-accent/5 pb-1">
-                    <span className="text-cyber-muted">CURADOR RECONHECIDO:</span>
+                    <span className="text-cyber-muted">CANDIDATO EM ANÁLISE:</span>
                     <span className="text-cyber-text font-bold uppercase">{form.name}</span>
                   </div>
                   <div className="flex justify-between border-b border-cyber-accent/5 pb-1">
-                    <span className="text-cyber-muted">VETOR DE PREFERÊNCIA:</span>
+                    <span className="text-cyber-muted">VETOR PRETENDIDO:</span>
                     <span className="text-cyber-purple font-bold">
                       {form.cdiSelection === "ANY" ? "QUALQUER VETOR NA REDE" : `CDI://${form.cdiSelection}`}
                     </span>
                   </div>
                   <div className="flex justify-between border-b border-cyber-accent/5 pb-1">
-                    <span className="text-cyber-muted">DATA DE SUBMISSÃO:</span>
-                    <span className="text-cyber-text">20.06.2026 - UTC</span>
+                    <span className="text-cyber-muted">ESTADO ATUAL:</span>
+                    <span className="text-cyber-magenta font-bold animate-pulse">AGUARDANDO ENTREVISTA (EM FILA)</span>
                   </div>
                   <div className="flex justify-between border-b border-cyber-accent/5 pb-1">
-                    <span className="text-cyber-muted">CONVERSA DE 30MIN:</span>
-                    <span className="text-cyber-magenta font-bold">{selectedSlot}</span>
+                    <span className="text-cyber-muted">TRIAGEM DE ALINHAMENTO:</span>
+                    <span className="text-cyber-text font-bold">{selectedSlot}</span>
                   </div>
                   <div className="pt-2 border-t border-cyber-accent/15">
-                    <div className="text-[10px] text-cyber-muted mb-1 text-center font-bold">CHAVE DE IDENTIDADE CURADOR_FOUNDER_PROOF</div>
-                    <div className="text-[11px] text-cyber-accent text-center bg-cyber-accent/5 p-2 rounded select-all font-bold border border-cyber-accent/10">
+                    <div className="text-[10px] text-cyber-muted mb-1 text-center font-bold">RECIBO_DE_REGISTRO_PROVISÓRIO</div>
+                    <div className="text-[11px] text-cyber-magenta text-center bg-cyber-magenta/5 p-2 rounded select-all font-bold border border-cyber-magenta/10">
                       {localStorage.getItem("cdi_curator_cert") || "GENERATING_HASH_CIPHER..."}
                     </div>
                   </div>
                 </div>
 
-                <p className="text-xs text-cyber-muted max-w-sm mx-auto font-sans">
-                  Suas respostas foram gravadas localmente e enviadas às instâncias éticas do ecossistema. Verifique seu e-mail <span className="text-cyber-text font-bold">{form.email}</span> para as instruções do satélite CDI.
+                <p className="text-xs text-cyber-muted max-w-sm mx-auto font-sans leading-relaxed">
+                  As suas respostas foram gravadas e o recibo de verificação foi gerado. Verifique o seu e-mail <span className="text-cyber-text font-bold">{form.email}</span> em breve com os detalhes da reunião e as diretrizes do ecossistema.
                 </p>
 
                 <button
                   type="button"
                   onClick={resetAll}
-                  className="px-6 py-2 bg-gradient-to-r from-cyber-accent to-cyber-purple hover:from-cyber-purple hover:to-cyber-magenta text-black text-xs font-mono font-bold tracking-wider uppercase rounded-md shadow-md transition-all duration-300"
+                  className="px-6 py-2 bg-gradient-to-r from-cyber-magenta to-cyber-purple hover:from-cyber-purple hover:to-cyber-accent text-black text-xs font-mono font-bold tracking-wider uppercase rounded-md shadow-md transition-all duration-300"
                 >
-                  [ ENTRAR NO PORTAL ATIVO ]
+                  [ ENTENDIDO & VOLTAR AO HUB ]
                 </button>
               </motion.div>
             )}
@@ -509,7 +539,7 @@ export default function CandidacyModal({ isOpen, onClose, onSuccess }: Candidacy
             <button
               type="button"
               onClick={handleNextStep}
-              className="px-6 py-2 bg-cyber-accent/10 hover:bg-cyber-accent/25 border border-cyber-accent/40 rounded text-xs font-mono text-cyber-accent font-bold transition-all duration-300 shadow-sm hover:shadow-[0_0_15px_rgba(0,240,255,0.15)] flex items-center gap-1.5"
+              className="px-6 py-2 bg-cyber-accent/10 hover:bg-cyber-accent/25 border border-cyber-accent/40 rounded text-sm font-mono text-cyber-accent font-bold transition-all duration-300 shadow-sm hover:shadow-[0_0_15px_rgba(0,240,255,0.15)] flex items-center gap-1.5"
             >
               <FileSignature className="w-3.5 h-3.5" />
               <span>{step === 4 ? "[ ASSINAR_CONTRATO ]" : "[ PRÓXIMO_PASSO → ]"}</span>
